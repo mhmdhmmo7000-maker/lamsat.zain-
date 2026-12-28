@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لمسة زين</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f7fb;margin:0;display:flex;align-items:center;justify-content:center;min-height:100vh}
+.card{background:#fff;padding:30px;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.1);text-align:center;min-width:280px}
+h1{margin-top:0;color:#1a3c6e}
+.row{margin:14px 0;font-size:18px}
+.label{color:#666}
+.value{font-weight:bold;color:#111}
+.on{color:green}
+.off{color:red}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>لمسة زين</h1>
+<div class="row"><span class="label">عنوان الآي بي: </span><span class="value" id="ip">...</span></div>
+<div class="row"><span class="label">حالة الإنترنت: </span><span class="value" id="status">...</span></div>
+<div class="row"><span class="label">الدولة: </span><span class="value" id="country">...</span></div>
+<div class="row"><span class="label">مزود الخدمة: </span><span class="value" id="isp">...</span></div>
+</div>
+<script>
+function setStatus(){
+var s=document.getElementById('status');
+if(navigator.onLine){s.textContent='متصل';s.className='value on';}
+else{s.textContent='غير متصل';s.className='value off';}
+}
+setStatus();
+window.addEventListener('online',setStatus);
+window.addEventListener('offline',setStatus);
+fetch('https://ipapi.co/json/')
+.then(function(r){return r.json();})
+.then(function(d){
+document.getElementById('ip').textContent=d.ip||'غير معروف';
+document.getElementById('country').textContent=d.country_name||'غير معروف';
+document.getElementById('isp').textContent=d.org||'غير معروف';
+})
+.catch(function(){
+document.getElementById('ip').textContent='تعذر الجلب';
+document.getElementById('country').textContent='-';
+document.getElementById('isp').textContent='-';
+});
+</script>
+</body>
+</html>
